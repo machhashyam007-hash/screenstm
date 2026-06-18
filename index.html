@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f6d9d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="StreamCast">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <title>StreamCast Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="phone-shell" aria-label="Screen streaming app prototype">
+    <header class="status-bar" aria-hidden="true">
+      <span>2:05</span>
+      <span class="status-icons">◔ 5G ▮▮ 50%</span>
+    </header>
+
+    <section class="screen active" id="stream-screen" aria-labelledby="stream-tab">
+      <div class="mode-card card">
+        <button class="card-heading" id="mode-toggle" aria-expanded="true" aria-controls="mode-options">
+          <span class="chevron">⌄</span>
+          <span>Select stream mode:</span>
+        </button>
+        <div id="mode-options" class="mode-options">
+          <label class="mode-option"><input type="radio" name="mode" value="local"> <span>Local mode (MJPEG)</span><button type="button" aria-label="Local mode help">?</button></label>
+          <label class="mode-option"><input type="radio" name="mode" value="global" checked> <span>Global mode (WebRTC)</span><button type="button" aria-label="Global mode help">?</button></label>
+          <label class="mode-option"><input type="radio" name="mode" value="rtsp"> <span>RTSP mode (RTSP)</span><button type="button" aria-label="RTSP mode help">?</button></label>
+        </div>
+      </div>
+
+      <div class="ad-banner" role="img" aria-label="Sample advertisement placeholder">Your secure stream, anywhere</div>
+
+      <section class="access-card card" aria-labelledby="access-title">
+        <h1 id="access-title">Access stream at:</h1>
+        <a href="#" id="stream-url">https://streamcast.example</a>
+        <div class="credential-row"><span>Stream ID: <strong id="stream-id">58375389</strong></span><button type="button" id="refresh-id" aria-label="Regenerate stream ID">↻</button></div>
+        <div class="credential-row"><span>Stream password: <strong id="stream-password">I1BBpr</strong></span><button type="button" id="refresh-password" aria-label="Regenerate password">↻</button></div>
+        <div class="quick-actions" aria-label="Stream actions">
+          <button type="button" title="Open viewer">↗</button>
+          <button type="button" title="Copy details">▣</button>
+          <button type="button" title="Share">⌯</button>
+          <button type="button" title="Show QR code">▦</button>
+        </div>
+      </section>
+
+      <section class="clients-card card">Connected clients: <strong id="client-count">0</strong></section>
+      <button class="start-button" id="start-button" type="button"><span>▶</span> Start stream</button>
+      <section class="accordion card"><span>›</span> Audio parameters</section>
+    </section>
+
+    <section class="screen" id="settings-screen" aria-labelledby="settings-tab">
+      <h1>Settings</h1>
+      <div class="card settings-list">
+        <label><span>Require access password</span><input type="checkbox" checked></label>
+        <label><span>Enable microphone audio</span><input type="checkbox"></label>
+        <label><span>Prefer Wi‑Fi streaming</span><input type="checkbox" checked></label>
+        <label><span>Video quality</span><select><option>Balanced</option><option>High</option><option>Low data</option></select></label>
+      </div>
+    </section>
+
+    <section class="screen" id="about-screen" aria-labelledby="about-tab">
+      <div class="app-icon" aria-hidden="true">▯◔<strong>HTTP</strong></div>
+      <h1>StreamCast</h1>
+      <p class="version">Version: 1.0.0</p>
+      <p class="developer">Developed for private screen sharing demos</p>
+      <div class="about-links">
+        <a href="#">★ Rate app</a>
+        <a href="#">◉ Application sources</a>
+        <a href="#">▣ Terms and Conditions</a>
+        <a href="#">ℹ Privacy policy</a>
+        <a href="#">◎ License</a>
+      </div>
+    </section>
+
+    <nav class="bottom-nav" aria-label="Primary navigation">
+      <button class="nav-item active" id="stream-tab" data-target="stream-screen"><span>✣</span>Stream</button>
+      <button class="nav-item" id="settings-tab" data-target="settings-screen"><span>⚙</span>Settings</button>
+      <button class="nav-item" id="about-tab" data-target="about-screen"><span>ⓘ</span>About</button>
+      <button class="nav-item" id="exit-tab" data-target="stream-screen"><span>×</span>Exit</button>
+    </nav>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

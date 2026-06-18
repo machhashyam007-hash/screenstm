@@ -1,0 +1,20 @@
+{
+  "name": "StreamCast Screen Streamer",
+  "short_name": "StreamCast",
+  "description": "Mobile screen-streaming app prototype with local, global WebRTC, and RTSP mode screens.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f8fc",
+  "theme_color": "#2f6d9d",
+  "categories": ["utilities", "productivity"],
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
